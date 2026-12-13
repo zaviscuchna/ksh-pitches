@@ -211,10 +211,10 @@
 
 <!-- ============ LOGIN ============ -->
 <div class="login" id="login">
-  <div class="login-img"><img src="img/bp-naves.jpg?v=4" alt="" /></div>
+  <div class="login-img"><img src="img/bp-naves.jpg?v=5" alt="" /></div>
   <div class="login-form">
     <div class="login-in">
-      <img src="img/logo.png?v=4" alt="PKM" />
+      <img src="img/logo.png?v=5" alt="PKM" />
       <h1>Administrace webu</h1>
       <p>Projekční kancelář Michálek · Dačice</p>
       <label class="field">Přihlašovací e-mail
@@ -233,7 +233,7 @@
   <!-- ============ SIDEBAR ============ -->
   <aside>
     <div class="sb-brand">
-      <img src="img/logo.png?v=4" alt="" />
+      <img src="img/logo.png?v=5" alt="" />
       <div>Michálek<small>Administrace</small></div>
     </div>
     <nav class="sb-nav" id="sbnav">
@@ -397,15 +397,15 @@
 
 <div class="toast" id="toast"><span class="dot"></span><span id="toastTxt">Uloženo</span></div>
 
-<script src="js/projects-data.js?v=4"></script>
+<script src="js/projects-data.js?v=5"></script>
 <script>
   // ============ pomocné ============
   const $ = s => document.querySelector(s);
-  const TEAM_KEY = 'pkm_team_v1', CONTACT_KEY = 'pkm_contact_v1';
+  const TEAM_KEY = 'pkm_team_v2', CONTACT_KEY = 'pkm_contact_v2';
   const DEFAULT_TEAM = [
-    { name:'Ing. Ondřej Michálek', role:'projektant pozemních staveb', photo:'' },
-    { name:'Jméno kolegy',         role:'projektant',                  photo:'' },
-    { name:'Jméno kolegyně',       role:'projektantka',                photo:'' },
+    { name:'Ing. Ondřej Michálek', role:'Hlavní projektant',                          photo:'img/tym-michalek.jpg' },
+    { name:'David Plocek',         role:'Projektant pozemních staveb',                photo:'img/tym-plocek.jpg' },
+    { name:'Aneta Michálková',     role:'Kresličské práce, evidence a inženýring',    photo:'' },
   ];
   const DEFAULT_CONTACT = { tel:'724 765 254', email:'ondramichalek@seznam.cz', adresa:'Dolní Němčice 90, 380 01 Dačice', ico:'04954335', fb:'https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/' };
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || JSON.parse(JSON.stringify(d)); } catch(e){ return JSON.parse(JSON.stringify(d)); } };
@@ -450,7 +450,7 @@
     $('#cnt').textContent = items.length;
     $('#recent').innerHTML = items.slice(0, 4).map((p, i) => `
       <a href="#" onclick="go('realizace');event.preventDefault()">
-        <img src="${p.img.startsWith('data:') ? p.img : p.img + '?v=4'}" alt="" />
+        <img src="${p.img.startsWith('data:') ? p.img : p.img + '?v=5'}" alt="" />
         <div><b>${p.title}</b><span>${CAT_LABELS[p.cat] || ''} · ${p.tag}</span></div>
       </a>`).join('');
   }
@@ -462,7 +462,7 @@
       (filter === 'all' || p.cat === filter) && (!q || p.title.toLowerCase().includes(q)));
     $('#list').innerHTML = vis.length ? vis.map(({ p, i }) => `
       <div class="row">
-        <img src="${p.img.startsWith('data:') ? p.img : p.img + '?v=4'}" alt="" />
+        <img src="${p.img.startsWith('data:') ? p.img : p.img + '?v=5'}" alt="" />
         <div>
           <h3>${p.title}</h3>
           <div class="meta">
@@ -488,7 +488,7 @@
   window.editItem = (i) => {
     editIdx = i; const p = items[i];
     $('#fTitle').value = p.title; $('#fCat').value = p.cat; $('#fTag').value = p.tag; $('#fDesc').value = p.desc || '';
-    $('#preview').src = p.img.startsWith('data:') ? p.img : p.img + '?v=4';
+    $('#preview').src = p.img.startsWith('data:') ? p.img : p.img + '?v=5';
     $('#preview').style.display = 'block';
     openModal('Upravit realizaci');
   };

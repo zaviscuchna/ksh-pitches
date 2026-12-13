@@ -127,8 +127,8 @@ if (grid && typeof pkmLoad === 'function') {
       <figure class="pi w5 ri ba" data-c="rodinne">
         <span class="tag">Realizace</span>
         <div class="ba-wrap">
-          <img src="img/g-rek-po.jpg?v=4" alt="Rodinný dům po rekonstrukci" loading="lazy" />
-          <div class="ba-top"><img src="img/g-rek-pred.jpg?v=4" alt="Rodinný dům před rekonstrukcí" loading="lazy" /></div>
+          <img src="img/g-rek-po.jpg?v=5" alt="Rodinný dům po rekonstrukci" loading="lazy" />
+          <div class="ba-top"><img src="img/g-rek-pred.jpg?v=5" alt="Rodinný dům před rekonstrukcí" loading="lazy" /></div>
           <div class="ba-line"></div>
           <span class="ba-lbl pred">Před</span>
           <span class="ba-lbl po-l">Po</span>
@@ -136,12 +136,12 @@ if (grid && typeof pkmLoad === 'function') {
         </div>
         <figcaption class="cap">Rekonstrukce RD — přetáhněte</figcaption>
       </figure>`;
-    const src = p.img.startsWith('data:') ? p.img : p.img + '?v=4';
+    const src = p.img.startsWith('data:') ? p.img : p.img + '?v=5';
     html += `
       <figure class="pi w4 ri" data-c="${p.cat}" data-i="${i}">
         <span class="tag${p.tag === 'Vizualizace' ? ' viz' : ''}">${p.tag}</span>
         <img src="${src}" alt="${p.title}" loading="lazy" />
-        ${p.bp ? `<img class="bp" src="${p.bp}?v=4" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span>` : ''}
+        ${p.bp ? `<img class="bp" src="${p.bp}?v=5" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span>` : ''}
         <figcaption class="cap">${p.title}</figcaption>
       </figure>`;
   });
@@ -210,7 +210,7 @@ if (grid && typeof pkmLoad === 'function') {
 
 // ====== přepisy z administrace (DEMO — localStorage) ======
 try {
-  const teamData = JSON.parse(localStorage.getItem('pkm_team_v1'));
+  const teamData = JSON.parse(localStorage.getItem('pkm_team_v2'));
   if (teamData) document.querySelectorAll('.team .member').forEach((m, i) => {
     const t = teamData[i]; if (!t) return;
     const h3 = m.querySelector('h3'); if (h3) h3.textContent = t.name;
@@ -220,7 +220,7 @@ try {
       if (ph) ph.innerHTML = `<img src="${t.photo}" alt="${t.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />`;
     }
   });
-  const c = JSON.parse(localStorage.getItem('pkm_contact_v1'));
+  const c = JSON.parse(localStorage.getItem('pkm_contact_v2'));
   if (c) {
     const set = (k, fn) => document.querySelectorAll(`[data-pkm="${k}"]`).forEach(fn);
     if (c.tel) set('tel', el => { el.textContent = c.tel; if (el.tagName === 'A') el.href = 'tel:+420' + c.tel.replace(/\s/g, ''); });

@@ -547,3 +547,93 @@ footer { background:var(--ink); color:rgba(255,255,255,0.55); }
   .acc-grid { grid-template-columns:1fr; }
   .acc-item > button { padding:1.3rem 2.6rem; }
 }
+
+/* ================================================================
+   v5 — úpravy podle podkladů klienta (12/2026)
+   ================================================================ */
+p { text-wrap:pretty; }
+h1, h2, h3 { text-wrap:balance; }
+
+/* O nás — text přes celou šířku, větší písmo */
+.lead-full { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem, 4vw, 4.5rem); }
+.lead-full p { font-size:clamp(1.08rem, 1.45vw, 1.26rem); line-height:1.7; color:var(--ink); max-width:none; }
+.lead-full p + p { margin-top:0; }
+
+/* tým — fotky, monogram, role */
+.member .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 0.9s var(--ease); }
+.member:hover .ph img { transform:scale(1.04); }
+.member .ph.mono {
+  background-color:#F1EFE9;
+  background-image:
+    linear-gradient(rgba(28,68,159,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28,68,159,0.08) 1px, transparent 1px);
+  background-size:28px 28px;
+  background-position:center;
+}
+.member .ph.mono span {
+  font-family:'Space Grotesk',sans-serif; font-weight:600;
+  font-size:clamp(3.4rem, 7vw, 5.4rem); letter-spacing:0.04em; color:var(--blue);
+}
+.member .roles { list-style:none; margin-top:0.25rem; display:grid; gap:0.15rem; }
+.member .roles li { font-size:0.85rem; color:var(--muted); line-height:1.5; }
+.member .roles li.role { color:var(--blue); font-weight:500; }
+.member .roles a, .card .sub a { border-bottom:1px solid var(--ochre); transition:color 0.25s ease; }
+.member .roles a:hover, .card .sub a:hover { color:var(--blue); }
+
+/* kontakt — tři vizitky (Michálek | Plocek / Michálková) */
+.ri { overflow:hidden; }
+.cards { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2.2rem, 4vw, 3.6rem) clamp(2.5rem, 5vw, 4.5rem); align-items:start; }
+.cards .card {
+  rotate:-1deg;
+  transition:opacity 0.9s var(--ease), transform 0.9s var(--ease), rotate 0.5s var(--ease), box-shadow 0.5s ease;
+  transition-delay:var(--d, 0s);
+}
+.cards .card:nth-child(2) { rotate:0.8deg; --d:0.1s; }
+.cards .card:nth-child(3) { rotate:-0.5deg; --d:0.2s; }
+.cards .card:hover { rotate:0deg; transition-delay:0s; }
+.cards .card:not(.in) { transform:translateY(28px); }
+.cards .card.in { transform:none; }
+.card .sub span { display:block; }
+.cards .card { min-width:0; }
+.cards .card li > a, .cards .card li > span { min-width:0; overflow-wrap:anywhere; }
+.card .sub span + span { margin-top:0.1rem; }
+
+/* služby — větší karty fází s obrázkem */
+.steps.three { grid-template-columns:repeat(3, 1fr); }
+.steps.two { grid-template-columns:repeat(2, 1fr); }
+.steps.two .step:nth-child(odd) { border-left:none; }
+.steps.two .step:nth-child(n+3) { border-top:none; }
+.steps.big .step { padding:2.6rem clamp(1.4rem, 2.6vw, 2.4rem) 2.4rem; display:flex; flex-direction:column; }
+.steps.big .step > .ico, .steps.big .step > .num { align-self:flex-start; }
+.intro .trust { max-width:none; }
+.nowrap { white-space:nowrap; }
+.steps.big .step h3 { font-size:clamp(1.05rem, 1.45vw, 1.22rem); }
+.steps.big .step p { font-size:0.95rem; padding-bottom:1.8rem; }
+.steps.two.big .step p { padding-bottom:0.4rem; max-width:34rem; }
+.step-img { margin-top:auto; aspect-ratio:3/2; overflow:hidden; position:relative; background:#fff; border:1px solid var(--line); }
+.step-img > img { width:100%; height:100%; object-fit:cover; transition:transform 0.9s var(--ease); }
+.step:hover .step-img:not(.collage) > img { transform:scale(1.04); }
+.step-img.draw > img { object-fit:contain; padding:0.7rem; }
+.step-img.collage { background:#ECE9E1; }
+.step-img.collage img { position:absolute; height:auto; transition:transform 0.7s var(--ease); }
+.step-img.collage .doc { width:50%; left:8%; top:7%; transform:rotate(-3deg); box-shadow:0 10px 26px rgba(18,18,21,0.14); }
+.step-img.collage .ok { width:60%; right:5%; bottom:8%; transform:rotate(-9deg); box-shadow:0 16px 36px rgba(18,18,21,0.2); }
+.step:hover .step-img.collage .ok { transform:rotate(-6deg) translateY(-5px); }
+
+@media (max-width: 980px) {
+  .lead-full { grid-template-columns:1fr; }
+  .lead-full p + p { margin-top:1rem; }
+  .cards { grid-template-columns:minmax(0,1fr); }
+  .steps.three, .steps.two { grid-template-columns:1fr; }
+  .steps.three .step + .step, .steps.two .step + .step { border-left:none; }
+  .steps.two .step:nth-child(n+3) { border-top:none; }
+  .steps.big .step-img { max-width:32rem; }
+}
+@media (max-width: 560px) {
+  .cards .card, .cards .card:nth-child(2), .cards .card:nth-child(3) { rotate:0deg; }
+  .cards .card { padding:1.6rem 1.4rem 1.5rem 1.7rem; }
+  .cards .card img.mark { height:40px; }
+  .cards .card ul { gap:0.75rem; }
+  .cards .card li { flex-direction:column; gap:0.1rem; }
+  .cards .card li b { width:auto; }
+}
