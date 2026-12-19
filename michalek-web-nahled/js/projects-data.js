@@ -51,7 +51,7 @@ const DEFAULT_PROJECTS = [
     title:'Stavební úpravy a zateplení RD v Lipolci',
     desc:'Stavební úpravy a zateplení rodinného domu č.p. 71 v Lipolci. Předmětem bylo zateplení RD s čerpáním dotace „Oprav dům po babičce“ a vybudování obytného podkroví.' },
   { cat:'ostatni', tag:'Realizace', img:'img/p-03.jpg',
-    title:'Novostavba garáže v Ořechově',
+    title:'Novostavba garáže v Bílém Kameni',
     desc:'Novostavba garáže u rodinného domu č.p. 96 v Bílém Kameni. Jednopodlažní zděná stavba s valbovou střechou.' },
   { cat:'rodinne', tag:'Výkres', img:'img/p-13-t.jpg', full:'img/p-13.jpg',
     title:'Přístavba a nástavba RD v Lipolci',
