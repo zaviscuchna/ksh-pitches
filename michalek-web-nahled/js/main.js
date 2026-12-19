@@ -41,7 +41,7 @@ btns.forEach(b => b.addEventListener('click', () => {
     p.classList.toggle('hide', f !== 'all' && p.dataset.c !== f);
   });
 }));
-// předvolba filtru z URL (#rodinne / #rekreacni / #obcanska)
+// předvolba filtru z URL (#rodinne / #rekreacni / #ostatni)
 if (btns.length && location.hash) {
   const btn = document.querySelector(`.filter button[data-f="${location.hash.slice(1)}"]`);
   if (btn) btn.click();
