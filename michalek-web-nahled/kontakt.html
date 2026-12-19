@@ -3,12 +3,77 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kontakt &amp; poptávka — Projekční kancelář Michálek Dačice</title>
-<meta name="description" content="Kontaktujte projekční kancelář Michálek — Ing. Ondřej Michálek, Dolní Němčice 90, Dačice. Nezávazná konzultace záměru." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css?v=kontrola-2" />
+<title>Kontakt a poptávka — Projekční kancelář Michálek Dačice</title>
+<meta name="description" content="Ing. Ondřej Michálek, tel. 724 765 254, ondramichalek@seznam.cz. Dolní Němčice 90, 380 01 Dačice. Pošlete nám nezávaznou poptávku." />
+<link rel="canonical" href="https://pkmdacice.cz/kontakt.html" />
+<meta name="theme-color" content="#FCFBF8" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/png" sizes="48x48" href="ikony/favicon-48.png" />
+<link rel="apple-touch-icon" href="ikony/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:site_name" content="Projekční kancelář Michálek" />
+<meta property="og:title" content="Kontakt a poptávka — Projekční kancelář Michálek Dačice" />
+<meta property="og:description" content="Ing. Ondřej Michálek, tel. 724 765 254, ondramichalek@seznam.cz. Dolní Němčice 90, 380 01 Dačice. Pošlete nám nezávaznou poptávku." />
+<meta property="og:url" content="https://pkmdacice.cz/kontakt.html" />
+<meta property="og:image" content="https://pkmdacice.cz/img/og-michalek.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Projekční kancelář Michálek — realizovaný rekreační objekt" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css?v=1" />
+<link rel="stylesheet" href="css/styles.css?v=spusteni-1" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfessionalService",
+ "@id": "https://pkmdacice.cz/#kancelar",
+ "name": "Projekční kancelář Michálek",
+ "description": "Projekční kancelář z Dačic. Projekty rodinných domů, rekreačních objektů, dřevostaveb a tiny housů, inženýring a povolení stavby.",
+ "url": "https://pkmdacice.cz/",
+ "logo": "https://pkmdacice.cz/ikony/icon-512.png",
+ "image": "https://pkmdacice.cz/img/og-michalek.jpg",
+ "telephone": "+420724765254",
+ "email": "ondramichalek@seznam.cz",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Dolní Němčice 90",
+  "addressLocality": "Dačice",
+  "postalCode": "380 01",
+  "addressCountry": "CZ"
+ },
+ "areaServed": {
+  "@type": "Country",
+  "name": "Česká republika"
+ },
+ "founder": {
+  "@type": "Person",
+  "name": "Ing. Ondřej Michálek",
+  "jobTitle": "Hlavní projektant, autorizovaný technik ČKAIT"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "IČO",
+  "value": "04954335"
+ },
+ "sameAs": [
+  "https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/"
+ ],
+ "knowsAbout": [
+  "projektová dokumentace",
+  "povolení stavby",
+  "inženýring",
+  "rodinné domy",
+  "dřevostavby",
+  "tiny house",
+  "pasporty staveb",
+  "dotace Oprav dům po babičce"
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -109,20 +174,28 @@
     <div class="sec-head center">
       <div class="kicker rv">Poptávka</div>
       <h2 class="h-up rv">Pojďme probrat váš záměr</h2>
-      <p class="rv">Ukázka poptávkového formuláře pro schválení vzhledu.</p>
+      <p class="rv">Popište nám stručně svůj záměr. Ozveme se vám zpět e-mailem nebo telefonicky.</p>
     </div>
-    <form class="form narrow rv" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Ukázka dokončena — údaje nebyly odeslány';">
+    <form class="form narrow rv" id="poptavka-form" action="https://formsubmit.co/ondramichalek@seznam.cz" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Nová poptávka z webu pkmdacice.cz" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://pkmdacice.cz/kontakt.html?odeslano=1#poptavka" />
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label>Jméno a příjmení
-        <input type="text" name="jmeno" autocomplete="name" required />
+        <input type="text" name="jmeno" autocomplete="name" required maxlength="120" />
+        <span class="err" hidden>Vyplňte prosím jméno.</span>
       </label>
       <label>Telefon nebo e-mail
-        <input type="text" name="kontakt" autocomplete="off" required />
+        <input type="text" name="kontakt" inputmode="email" required maxlength="160" />
+        <span class="err" hidden>Zadejte prosím telefon nebo e-mail, abychom se vám mohli ozvat.</span>
       </label>
       <label>S čím potřebujete pomoct?
-        <textarea name="zprava" placeholder="Např. novostavba RD na pozemku v Dačicích…"></textarea>
+        <textarea name="zprava" required maxlength="4000" placeholder="Např. novostavba RD na pozemku v Dačicích…"></textarea>
+        <span class="err" hidden>Napište nám prosím pár slov o svém záměru.</span>
       </label>
-      <button type="submit" class="btn">Vyzkoušet formulář</button>
-      <span class="form-note">Údaje se v tomto náhledu neukládají ani neodesílají.</span>
+      <button type="submit" class="btn">Odeslat nezávaznou poptávku</button>
+      <span class="form-note">Odesláním berete na vědomí <a href="ochrana-udaju.html">zpracování osobních údajů</a> za účelem vyřízení poptávky.</span>
+      <p class="form-status" role="status" aria-live="polite" hidden></p>
     </form>
   </div>
 </section>
@@ -136,10 +209,10 @@
       <a href="sluzby.html">Služby</a>
       <a href="kontakt.html#kontakt">Kontakt</a>
     </nav>
-    <span><a href="https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/" target="_blank" rel="noopener" data-pkm="fb">Facebook</a> · © 2026 · <a href="index.html">pkmdacice.cz</a></span>
+    <span><a href="https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/" target="_blank" rel="noopener" data-pkm="fb">Facebook</a> · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · © 2026 Ing.&nbsp;Ondřej&nbsp;Michálek · IČO&nbsp;04954335</span>
   </div>
 </footer>
 
-<script src="js/main.js?v=kontrola-2"></script>
+<script src="js/main.js?v=spusteni-1"></script>
 </body>
 </html>

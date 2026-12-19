@@ -3,12 +3,77 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Projekční kancelář Michálek — Dačice | Od studie po stavební povolení</title>
-<meta name="description" content="Projekční kancelář Michálek Dačice. Projektujeme rodinné domy, rekreační objekty a ostatní stavby. Od studie po stavební povolení." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css?v=kontrola-2" />
+<title>Projekční kancelář Michálek Dačice | Projekty a povolení staveb</title>
+<meta name="description" content="Projektujeme rodinné domy, rekreační objekty, dřevostavby i tiny housy. Studie, projektová dokumentace, inženýring a povolení stavby. Dačice a celá ČR." />
+<link rel="canonical" href="https://pkmdacice.cz/" />
+<meta name="theme-color" content="#FCFBF8" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/png" sizes="48x48" href="ikony/favicon-48.png" />
+<link rel="apple-touch-icon" href="ikony/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:site_name" content="Projekční kancelář Michálek" />
+<meta property="og:title" content="Projekční kancelář Michálek Dačice | Projekty a povolení staveb" />
+<meta property="og:description" content="Projektujeme rodinné domy, rekreační objekty, dřevostavby i tiny housy. Studie, projektová dokumentace, inženýring a povolení stavby. Dačice a celá ČR." />
+<meta property="og:url" content="https://pkmdacice.cz/" />
+<meta property="og:image" content="https://pkmdacice.cz/img/og-michalek.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Projekční kancelář Michálek — realizovaný rekreační objekt" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css?v=1" />
+<link rel="stylesheet" href="css/styles.css?v=spusteni-1" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfessionalService",
+ "@id": "https://pkmdacice.cz/#kancelar",
+ "name": "Projekční kancelář Michálek",
+ "description": "Projekční kancelář z Dačic. Projekty rodinných domů, rekreačních objektů, dřevostaveb a tiny housů, inženýring a povolení stavby.",
+ "url": "https://pkmdacice.cz/",
+ "logo": "https://pkmdacice.cz/ikony/icon-512.png",
+ "image": "https://pkmdacice.cz/img/og-michalek.jpg",
+ "telephone": "+420724765254",
+ "email": "ondramichalek@seznam.cz",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Dolní Němčice 90",
+  "addressLocality": "Dačice",
+  "postalCode": "380 01",
+  "addressCountry": "CZ"
+ },
+ "areaServed": {
+  "@type": "Country",
+  "name": "Česká republika"
+ },
+ "founder": {
+  "@type": "Person",
+  "name": "Ing. Ondřej Michálek",
+  "jobTitle": "Hlavní projektant, autorizovaný technik ČKAIT"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "IČO",
+  "value": "04954335"
+ },
+ "sameAs": [
+  "https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/"
+ ],
+ "knowsAbout": [
+  "projektová dokumentace",
+  "povolení stavby",
+  "inženýring",
+  "rodinné domy",
+  "dřevostavby",
+  "tiny house",
+  "pasporty staveb",
+  "dotace Oprav dům po babičce"
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -42,7 +107,7 @@
 
 <!-- HERO — z výkresu se stane dům -->
 <div class="hero">
-  <img class="bg" src="img/hero.jpg?v=5" alt="Realizovaný rekreační objekt s dřevěnou fasádou" />
+  <img class="bg" src="img/hero.jpg?v=5" fetchpriority="high" alt="Realizovaný rekreační objekt s dřevěnou fasádou" />
   <img class="bp-intro" src="img/bp-hero.jpg?v=5" alt="" aria-hidden="true" />
   <div class="scan" aria-hidden="true"></div>
   <div class="veil"></div>
@@ -89,10 +154,10 @@
       <span class="arrow-link">Prohlédnout projekty</span>
     </a>
     <div class="tile photo ri"><img src="img/cat-rekreacni.jpg?v=5" alt="Tiny house — rekreační objekt" loading="lazy" /><img class="bp" src="img/bp-rataje.jpg?v=5" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span></div>
-    <div class="tile photo ri"><img src="img/cat-obcanska.jpg?v=5" alt="Revitalizace návsi" loading="lazy" /><img class="bp" src="img/bp-naves.jpg?v=5" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span></div>
+    <div class="tile photo ri"><img src="img/cat-ostatni.jpg?v=6" alt="Penzion U Bernarda ve Slavíkovicích" loading="lazy" /><img class="bp" src="img/bp-penzion.jpg?v=6" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span></div>
     <a class="tile txt ochre rv" href="projekty.html#ostatni">
       <h3>Ostatní stavby</h3>
-      <p>Kancelářské prostory, sportovní stavby, revitalizace veřejných prostranství i haly.</p>
+      <p>Penziony, sklady, zemědělské stavby, garáže i&nbsp;obecní přístřešky.</p>
       <span class="arrow-link">Prohlédnout projekty</span>
     </a>
   </div>
@@ -150,10 +215,10 @@
       <a href="sluzby.html">Služby</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
-    <span><a href="https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/" target="_blank" rel="noopener" data-pkm="fb">Facebook</a> · © 2026 · <a href="index.html">pkmdacice.cz</a></span>
+    <span><a href="https://www.facebook.com/p/Projek%C4%8Dn%C3%AD-kancel%C3%A1%C5%99-Mich%C3%A1lek-Da%C4%8Dice-100091932622442/" target="_blank" rel="noopener" data-pkm="fb">Facebook</a> · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · © 2026 Ing.&nbsp;Ondřej&nbsp;Michálek · IČO&nbsp;04954335</span>
   </div>
 </footer>
 
-<script src="js/main.js?v=kontrola-2"></script>
+<script src="js/main.js?v=spusteni-1"></script>
 </body>
 </html>

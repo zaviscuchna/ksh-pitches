@@ -130,29 +130,44 @@ if (grid && typeof pkmLoad === 'function') {
     }
   }
 
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const ver = src => src.startsWith('data:') ? src : src + '?v=6';
+  // pevné mezery: jednopísmenné předložky a spojky, zkratky před číslem
+  const nb = s => String(s || '')
+    .replace(/(^|[\s(„])([kvszouaiKVSZOUAI])\s+/g, '$1$2\u00a0')
+    .replace(/(^|[\s(„])([kvszouaiKVSZOUAI])\s+/g, '$1$2\u00a0')
+    .replace(/(č\.p\.|p\.č\.|k\.ú\.|st\.)\s+/g, '$1\u00a0')
+    .replace(/(\d)\s+(osob)/g, '$1\u00a0$2');
+
   let html = '';
   items.forEach((p, i) => {
-    // slider "před/po" jako pevná druhá dlaždice
-    if (i === 1) html += `
-      <figure class="pi w5 ri ba" data-c="rodinne">
-        <span class="tag">Realizace</span>
+    const title = esc(nb(p.title));
+    const dwg = p.tag === 'Výkres';
+    const tagCls = p.tag === 'Vizualizace' ? ' viz' : dwg ? ' dwg' : '';
+    // posuvník "před / po" — detail se otevírá tlačítkem, tažení ho neotevře
+    if (p.ba) {
+      html += `
+      <figure class="pi w5 ri ba" data-c="${p.cat}" data-i="${i}">
+        <span class="tag">${esc(p.tag)}</span>
         <div class="ba-wrap">
-          <img src="img/g-rek-po.jpg?v=5" alt="Rodinný dům po rekonstrukci" loading="lazy" />
-          <div class="ba-top"><img src="img/g-rek-pred.jpg?v=5" alt="Rodinný dům před rekonstrukcí" loading="lazy" /></div>
+          <img src="${ver(p.ba.po)}" alt="${esc(p.title)} — po" loading="lazy" />
+          <div class="ba-top"><img src="${ver(p.ba.pred)}" alt="${esc(p.title)} — před" loading="lazy" /></div>
           <div class="ba-line"></div>
           <span class="ba-lbl pred">Před</span>
           <span class="ba-lbl po-l">Po</span>
-          <input type="range" min="2" max="98" value="50" aria-label="Porovnání před a po rekonstrukci" />
+          <input type="range" min="2" max="98" value="50" aria-label="Porovnání před a po: ${esc(p.title)}" />
         </div>
-        <figcaption class="cap">Rekonstrukce RD — přetáhněte</figcaption>
+        <button type="button" class="ba-detail" aria-haspopup="dialog" aria-label="Zobrazit detail: ${esc(p.title)}">Detail</button>
+        <figcaption class="cap">${title}</figcaption>
       </figure>`;
-    const src = p.img.startsWith('data:') ? p.img : p.img + '?v=5';
+      return;
+    }
     html += `
-      <figure class="pi w4 ri" data-c="${p.cat}" data-i="${i}">
-        <span class="tag${p.tag === 'Vizualizace' ? ' viz' : ''}">${p.tag}</span>
-        <img src="${src}" alt="${p.title}" loading="lazy" />
-        ${p.bp ? `<img class="bp" src="${p.bp}?v=5" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span>` : ''}
-        <figcaption class="cap">${p.title}</figcaption>
+      <figure class="pi w4 ri${dwg ? ' dwg' : ''}" data-c="${p.cat}" data-i="${i}">
+        <span class="tag${tagCls}">${esc(p.tag)}</span>
+        <img src="${ver(p.img)}" alt="${esc(p.title)}" loading="lazy"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''} />
+        ${p.bp ? `<img class="bp" src="${ver(p.bp)}" alt="" loading="lazy" /><span class="bp-hint">Výkres ↔ dům</span>` : ''}
+        <figcaption class="cap">${title}</figcaption>
       </figure>`;
   });
   grid.innerHTML = html;
@@ -192,11 +207,21 @@ if (grid && typeof pkmLoad === 'function') {
     const wasOpen = lb.classList.contains('open');
     if (!wasOpen) lbReturnFocus = document.activeElement;
     cur = i;
-    lbImg.src = p.img.startsWith('data:') ? p.img : p.img;
+    lbImg.src = ver(p.full || p.img);
     lbImg.alt = p.title;
+    lb.classList.toggle('dwg', p.tag === 'Výkres');
     lb.querySelector('.lb-meta').textContent = `${p.tag} · ${CAT_LABELS[p.cat] || ''}`;
-    lb.querySelector('h3').textContent = p.title;
-    lb.querySelector('p').textContent = p.desc || '';
+    lb.querySelector('h3').textContent = nb(p.title);
+    lb.querySelector('p').textContent = nb(p.desc);
+    const link = lb.querySelector('.lb-link');
+    if (link) {
+      link.hidden = !p.link;
+      if (p.link) {
+        link.href = p.link;
+        try { link.textContent = 'Web: ' + new URL(p.link).hostname.replace(/^www\./, ''); }
+        catch (e) { link.textContent = 'Web projektu'; }
+      }
+    }
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -215,7 +240,10 @@ if (grid && typeof pkmLoad === 'function') {
     openLb(vis[(pos + dir + vis.length) % vis.length]);
   }
 
-  grid.querySelectorAll('.pi[data-i]').forEach(el => {
+  grid.querySelectorAll('.pi.ba[data-i] .ba-detail').forEach(btn => {
+    btn.addEventListener('click', () => openLb(+btn.closest('.pi').dataset.i));
+  });
+  grid.querySelectorAll('.pi[data-i]:not(.ba)').forEach(el => {
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
     el.setAttribute('aria-haspopup', 'dialog');
@@ -235,7 +263,7 @@ if (grid && typeof pkmLoad === 'function') {
   addEventListener('keydown', e => {
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Tab') {
-      const buttons = [...lb.querySelectorAll('button')];
+      const buttons = [...lb.querySelectorAll('button, a[href]:not([hidden])')];
       const first = buttons[0], last = buttons[buttons.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -268,3 +296,50 @@ try {
     if (c.fb) set('fb', el => { if (el.tagName === 'A') el.href = c.fb; });
   }
 } catch (e) {}
+
+// ====== poptávkový formulář (FormSubmit, odeslání bez opuštění stránky) ======
+const pf = document.getElementById('poptavka-form');
+if (pf) {
+  const status = pf.querySelector('.form-status');
+  const btn = pf.querySelector('button[type=submit]');
+  const btnText = btn.textContent;
+  const fields = ['jmeno', 'kontakt', 'zprava'].map(n => pf.elements[n]);
+  const okKontakt = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/[^\d]/g, '').length >= 9;
+  const check = el => {
+    const v = el.value.trim();
+    const ok = el.name === 'kontakt' ? okKontakt(v) : v.length >= (el.name === 'zprava' ? 5 : 2);
+    el.setAttribute('aria-invalid', String(!ok));
+    el.parentElement.querySelector('.err').hidden = ok;
+    return ok;
+  };
+  fields.forEach(el => el.addEventListener('blur', () => { if (el.value) check(el); }));
+  fields.forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); }));
+  const say = (text, kind) => { status.hidden = false; status.className = 'form-status ' + kind; status.textContent = text; };
+
+  if (new URLSearchParams(location.search).has('odeslano')) say('Děkujeme, poptávka odešla. Ozveme se vám co nejdříve.', 'ok');
+
+  pf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = fields.filter(el => !check(el));
+    if (bad.length) { bad[0].focus(); return; }
+    if (pf.elements._honey.value) return;
+    const data = new FormData(pf);
+    const kontakt = data.get('kontakt').trim();
+    if (kontakt.includes('@')) data.set('_replyto', kontakt);
+    btn.disabled = true; btn.textContent = 'Odesílám…'; status.hidden = true;
+    try {
+      const r = await fetch(pf.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: { Accept: 'application/json' }, body: data
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      pf.reset();
+      fields.forEach(el => el.removeAttribute('aria-invalid'));
+      say('Děkujeme, poptávka odešla. Ozveme se vám co nejdříve.', 'ok');
+    } catch (err) {
+      say('Odeslání se nepovedlo. Napište nám prosím přímo na ondramichalek@seznam.cz nebo zavolejte na 724 765 254.', 'bad');
+    } finally {
+      btn.disabled = false; btn.textContent = btnText;
+    }
+  });
+}
