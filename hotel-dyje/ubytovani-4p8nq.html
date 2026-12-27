@@ -414,6 +414,39 @@
     }
     .meal-suffix { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
 
+    /* ── OTEVÍRACÍ DOBA ── */
+    .hours-row {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-weight: 500; }
+    .hours-times { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+    .hours-times input {
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--blue);
+      outline: none;
+    }
+    .hours-times input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+    .hours-times input:disabled { background: var(--bg); color: #cbd5e1; }
+    .hours-closed { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; white-space: nowrap; }
+    .hours-closed input { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
+    .hours-error { grid-column: 1 / -1; font-size: 0.75rem; color: var(--red); }
+    .hours-error:empty { display: none; }
+    .save-status.error { color: var(--red); }
+    .save-status.error .save-dot { background: var(--red); }
+
     /* ── NOTE ── */
     .note-input {
       width: 100%;
@@ -710,6 +743,10 @@
       .actions-cell { text-align: right; padding-top: 0.5rem !important; }
 
       .meals-grid { grid-template-columns: 1fr; }
+
+      .hours-row { grid-template-columns: 1fr auto; padding: 0.7rem 0.25rem; }
+      .hours-times { grid-column: 1 / -1; grid-row: 2; }
+      .hours-times input { flex: 1; min-width: 0; font-size: 16px; }
     }
 
     @media print {
@@ -848,6 +885,17 @@
       </div>
     </div>
 
+    <!-- Otevírací doba -->
+    <div class="section-card" id="hoursCard">
+      <div class="section-head">
+        <div class="section-title-row">
+          <span class="section-icon">🕒</span>
+          <span class="section-name">Otevírací doba</span>
+        </div>
+      </div>
+      <div class="section-body" id="hoursBody"></div>
+    </div>
+
   </div>
 
   <!-- PREVIEW -->
@@ -929,6 +977,7 @@ async function init() {
   document.getElementById('noteInput').value     = data.note;
   renderAll();
   setSaveStatus('saved');
+  loadHours();
 }
 
 // ── POCKETBASE SAVE ────────────────────────────────────────────────────────
@@ -970,7 +1019,78 @@ function scheduleMealsSave() {
 function setSaveStatus(state) {
   const el = document.getElementById('saveStatus');
   el.className = 'save-status ' + state;
-  el.querySelector('span').textContent = state === 'saved' ? 'Vše uloženo' : 'Ukládám…';
+  el.querySelector('span').textContent =
+    state === 'saved' ? 'Vše uloženo' : state === 'error' ? 'Neuloženo' : 'Ukládám…';
+}
+
+// ── OTEVÍRACÍ DOBA ─────────────────────────────────────────────────────────
+const HOURS_DAYS = [[1,'Pondělí'],[2,'Úterý'],[3,'Středa'],[4,'Čtvrtek'],[5,'Pátek'],[6,'Sobota'],[0,'Neděle']];
+let hours = [];          // záznamy hd_hours, jeden na den (dow: 0 = neděle)
+const hoursTimers = {};
+
+async function loadHours() {
+  const body = document.getElementById('hoursBody');
+  try {
+    const res = await pb.collection('hd_hours').getList(1, 7);
+    hours = res.items.map(h => ({ id: h.id, dow: h.dow, opens: h.opens, closes: h.closes, closed: h.closed }));
+  } catch (e) {
+    body.textContent = 'Otevírací dobu se nepodařilo načíst. Zkuste stránku obnovit.';
+    return;
+  }
+  body.innerHTML = HOURS_DAYS.map(([dow, name]) => {
+    const h = hours.find(x => x.dow === dow);
+    if (!h) return '';
+    const off = h.closed ? 'disabled' : '';
+    return `
+      <div class="hours-row" data-dow="${dow}">
+        <span class="hours-day">${name}</span>
+        <div class="hours-times">
+          <input type="time" data-f="opens" aria-label="${name} od" value="${escAttr(h.opens)}" ${off} oninput="updateHours(${dow}, 'opens', this.value)">
+          <span>–</span>
+          <input type="time" data-f="closes" aria-label="${name} do" value="${escAttr(h.closes)}" ${off} oninput="updateHours(${dow}, 'closes', this.value)">
+        </div>
+        <label class="hours-closed">
+          <input type="checkbox" ${h.closed ? 'checked' : ''} onchange="updateHours(${dow}, 'closed', this.checked)"> Zavřeno
+        </label>
+        <div class="hours-error" role="alert"></div>
+      </div>`;
+  }).join('');
+}
+
+function updateHours(dow, field, val) {
+  const h = hours.find(x => x.dow === dow);
+  if (!h) return;
+  h[field] = val;
+  if (field === 'closed') {
+    document.querySelectorAll(`.hours-row[data-dow="${dow}"] input[type="time"]`).forEach(i => { i.disabled = val; });
+  }
+  setSaveStatus('saving');
+  clearTimeout(hoursTimers[dow]);
+  hoursTimers[dow] = setTimeout(() => saveHours(h), 500);
+}
+
+// Vrací true, když je den uložený. Otevřený den bez vyplněných časů se neukládá.
+async function saveHours(h) {
+  clearTimeout(hoursTimers[h.dow]);
+  const err = document.querySelector(`.hours-row[data-dow="${h.dow}"] .hours-error`);
+  if (!h.closed && (!h.opens || !h.closes || h.opens === h.closes)) {
+    err.textContent = 'Vyplňte čas od a do, nebo zaškrtněte Zavřeno. Tento den zatím není uložený.';
+    setSaveStatus('error');
+    return false;
+  }
+  try {
+    await pb.collection('hd_hours').update(h.id,
+      { opens: h.opens, closes: h.closes, closed: h.closed }, { requestKey: 'hours-' + h.dow });
+  } catch (e) {
+    if (e.isAbort) return true;  // nahrazeno novějším uložením téhož dne
+    err.textContent = 'Uložení se nepovedlo. Zkontrolujte připojení, případně se znovu přihlaste.';
+    setSaveStatus('error');
+    return false;
+  }
+  err.textContent = '';
+  const anyError = [...document.querySelectorAll('.hours-error')].some(x => x.textContent);
+  setSaveStatus(anyError ? 'error' : 'saved');
+  return true;
 }
 
 // ── RENDER ─────────────────────────────────────────────────────────────────
@@ -1142,8 +1262,14 @@ async function removeRoom(id) {
 async function publishRooms() {
   setSaveStatus('saving');
   await Promise.all([...data.rooms.map(r => saveRoom(r)), saveMeals()]);
+  const hoursOk = await Promise.all(hours.map(saveHours));
+  if (hoursOk.includes(false)) {
+    setSaveStatus('error');
+    showToast('Ceník je uložený, otevírací dobu ještě zkontrolujte.');
+    return;
+  }
   setSaveStatus('saved');
-  showToast('🎉 Ceník uložen! Hosté nyní vidí novou cenu na webu.');
+  showToast('🎉 Uloženo! Hosté nyní vidí změny na webu.');
 }
 
 // ── HELPERS ────────────────────────────────────────────────────────────────
